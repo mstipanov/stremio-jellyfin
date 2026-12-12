@@ -132,3 +132,7 @@ make dist
 
 MVP scope: Cinemeta catalogs, Jellyfin, Real-Debrid, subtitles via the
 OpenSubtitles Stremio addon, images, daily sync. Plex and Emby are not used.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
