@@ -53,7 +53,7 @@ type Client struct {
 func New(token string) *Client {
 	return &Client{
 		Token: token,
-		HTTP:  &http.Client{Timeout: 35 * time.Second},
+		HTTP:  &http.Client{Timeout: 15 * time.Second},
 		Base:  BaseURL,
 		UA:    "stremio-jellyfin/" + config.Version,
 	}
@@ -151,7 +151,9 @@ func (c *Client) ResolveMagnet(ctx context.Context, magnet string, fileIdx int) 
 	if err := c.SelectAll(ctx, id); err != nil {
 		return "", err
 	}
-	deadline := time.Now().Add(90 * time.Second)
+	// Only cached torrents are useful here. If RD starts a real download,
+	// move on to the next candidate instead of blocking the player for minutes.
+	deadline := time.Now().Add(8 * time.Second)
 	for {
 		t, err := c.Torrent(ctx, id)
 		if err != nil {

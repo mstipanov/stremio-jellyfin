@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"time"
 
@@ -302,13 +303,16 @@ func writeIfChanged(path, content string) (bool, error) {
 }
 
 func cleanName(s string) string {
-	s = unsafe.ReplaceAllString(s, " ")
-	s = strings.Join(strings.Fields(s), " ")
-	s = strings.Trim(s, " .")
-	if len(s) > 180 {
-		s = s[:180]
+	// Match the Python importer on macOS/Linux so the existing library does
+	// not get duplicate folders. Only Windows needs the broader character
+	// replacement for its reserved filename characters.
+	if runtime.GOOS == "windows" {
+		s = unsafe.ReplaceAllString(s, " ")
 	}
-	return s
+	s = strings.ReplaceAll(s, "/", " - ")
+	s = strings.ReplaceAll(s, ":", " - ")
+	s = strings.Join(strings.Fields(s), " ")
+	return strings.TrimSpace(s)
 }
 
 func yearOf(release string) string {

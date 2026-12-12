@@ -90,7 +90,7 @@ func (r *Resolver) resolve(ctx context.Context, typ, id string) (string, error) 
 	// (dead torrents, bad file selection), and Torrentio often has mirrors.
 	var lastErr error
 	for i, s := range streams {
-		if i >= 3 {
+		if i >= 5 {
 			break
 		}
 		if s.URL != "" {
