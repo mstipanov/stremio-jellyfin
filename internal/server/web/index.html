@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stremio → Jellyfin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Stremio → Jellyfin</h1>
+        <p class="muted">Bridge, dnevni sync i Jellyfin scan u jednom binaryju.</p>
+      </div>
+      <span id="version" class="badge">v?</span>
+    </header>
+
+    <section class="card status-card">
+      <div class="status-head">
+        <h2>Status</h2>
+        <span id="state" class="badge">—</span>
+      </div>
+      <div class="stats">
+        <div><strong id="movies">0</strong><span>filmova</span></div>
+        <div><strong id="shows">0</strong><span>serija</span></div>
+        <div><strong id="episodes">0</strong><span>epizoda</span></div>
+      </div>
+      <p class="muted" id="lastSync">Sync još nije pokrenut.</p>
+      <p class="error" id="lastError"></p>
+      <div class="actions">
+        <button id="syncAll" class="primary">Sync sada</button>
+        <button id="syncMovies">Samo filmovi</button>
+        <button id="syncSeries">Samo serije</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Postavke</h2>
+      <form id="configForm">
+        <div class="grid">
+          <label>Media folder
+            <input id="media_dir" autocomplete="off" placeholder="/Users/ime/Media/Stremio">
+          </label>
+          <label>Bridge URL (dostupan TV-u)
+            <input id="bridge_base_url" autocomplete="off" placeholder="http://192.168.1.50:8101">
+          </label>
+          <label>HTTP listen
+            <input id="http_addr" autocomplete="off" placeholder=":8101">
+          </label>
+          <label>Jellyfin URL
+            <input id="jellyfin_url" autocomplete="off" placeholder="http://127.0.0.1:8096">
+          </label>
+          <label>Jellyfin API key
+            <input id="jellyfin_api_key" type="password" autocomplete="new-password" placeholder="ostavi prazno ako ne mijenjaš">
+          </label>
+          <label>Real-Debrid token
+            <input id="real_debrid_token" type="password" autocomplete="new-password" placeholder="ostavi prazno ako ne mijenjaš">
+          </label>
+          <label>Filmova
+            <input id="target_movies" type="number" min="1" max="20000">
+          </label>
+          <label>Serija
+            <input id="target_series" type="number" min="1" max="20000">
+          </label>
+          <label>Dnevni sync (HH:MM)
+            <input id="sync_time" autocomplete="off" placeholder="04:15">
+          </label>
+          <label>Jezici titlova
+            <input id="languages" autocomplete="off" placeholder="hrv,eng">
+          </label>
+          <label class="check"><input id="subtitles" type="checkbox"> Titlovi</label>
+          <label class="check"><input id="images" type="checkbox"> Posteri i fanart</label>
+          <label class="check"><input id="exclude_x265" type="checkbox"> Preskoči x265/HEVC</label>
+          <label class="check"><input id="sync_on_start" type="checkbox"> Sync pri pokretanju</label>
+          <label>Admin lozinka (opcionalno)
+            <input id="admin_password" type="password" autocomplete="new-password" placeholder="zaštiti ovaj UI">
+          </label>
+        </div>
+        <p class="muted small">Bridge URL mora biti LAN adresa računala, npr. <code>http://192.168.1.50:8101</code>. Ne koristi <code>localhost</code> za TV.</p>
+        <div class="actions">
+          <button type="submit" class="primary">Spremi</button>
+          <button type="button" id="testRd">Test Real-Debrid</button>
+          <button type="button" id="testJf">Test Jellyfin</button>
+        </div>
+        <p id="saveMsg" class="muted"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Kako radi</h2>
+      <ol class="muted">
+        <li>Bridge prima <code>/play/...</code> i vraća 302 na Real-Debrid link.</li>
+        <li>Sync piše <code>.strm</code> u media folder i osvježi Jellyfin.</li>
+        <li>Jellyfin gleda isti folder; TV klijent traži stream preko bridgea.</li>
+      </ol>
+      <p class="muted small">Napredni katalozi se uređuju u <code>config.json</code>. Bez dodatnih addona koristi se Cinemeta.</p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
