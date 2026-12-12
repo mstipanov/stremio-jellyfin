@@ -21,4 +21,4 @@ dist: clean
 	cd dist && shasum -a 256 * > SHA256SUMS
 
 clean:
-	rm -rf bin dist
+	rm -rf dist
